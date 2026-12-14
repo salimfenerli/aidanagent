@@ -1,3 +1,7 @@
+# 🔗 15 Ara 2026 — v7-230 Hevy kartında "en yeni antrenman" + Bitir/Kaydet ipucu
+- Salim: "Hevy'e antrenman giriyorum ama uygulamaya düşmüyor". Teşhis: senkron çalışıyordu (21:00 cron, `lastError` boş), Aidan'daki en yeni kayıt 4 Ara. Hevy API'si yalnız **Bitir + Kaydet** ile kapatılmış antrenmanı verir; açık kalan antrenman dışarı çıkmaz.
+- Ayarlar → Hevy kartı artık "en yeni antrenman <tarih>" gösterir; 3+ gün eskiyse Bitir/Kaydet/hesap ipucu çıkar (`ui.js` `renderHevyStatus`, `.hevy-ipucu`). Worker'a dokunulmadı. Test 76.
+
 # 🏋️ 15 Ara 2026 — v7-229 Egzersiz kütüphanesine Salim'in en çok yaptığı 3 hareket
 - Hevy geçmişi denetimi: en çok yapılan hareketler (**Chest Fly Makine 12x**, **Lateral Raise Kablo 9x**, Rear Delt Makine 3x) kütüphanede yoktu; program onlara geçmiş ağırlık yazamıyor, dambıl karşılıklarını öne sürüyordu.
 - Eklendi: `mfly` (Hevy tid 78683336), `cablelat` (BE289E45), `mreardelt` (D8281C62). `PROGRAM_MAKINE`'ye girdiler (pri 1), `PROGRAM_FAMILY`'de dambıl karşılıklarıyla aynı ailede (ceza çeşitlilik sanılmasın). Mevcut programlar yeniden kurulana kadar değişmez.

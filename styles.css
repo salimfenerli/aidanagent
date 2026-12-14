@@ -3249,6 +3249,7 @@
   background: color-mix(in srgb, var(--danger) 10%, var(--surface));
   color: var(--text);
 }
+.hevy-ipucu { display: block; margin-top: 6px; }
 
 .hevy-wrap {
   margin-top: 18px;

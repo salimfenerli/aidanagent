@@ -1516,9 +1516,14 @@ function renderHevyStatus() {
     return;
   }
   const when = h.lastSync ? new Date(h.lastSync).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'henüz yok';
+  // 15 Ara: "Hevy'e giriyorum ama gelmiyor" — en yeni kayit tarihi gorunsun; 3+ gun eskiyse ipucu
+  const son = h.workouts.reduce((m, w) => (w && w.date > m ? w.date : m), '');
+  const sonAd = son ? new Date(son + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : '';
+  const eski = son && son < shiftDateStr(today(), -3);
   el.innerHTML = h.lastError
     ? `<div class="hevy-st err">Son deneme başarısız — ${escapeHtml(h.lastError)}</div>`
-    : `<div class="hevy-st on">Bağlı · ${h.workouts.length} antrenman · son senkron ${when}</div>`;
+    : `<div class="hevy-st on">Bağlı · ${h.workouts.length} antrenman · son senkron ${when}${sonAd ? ' · en yeni antrenman ' + sonAd : ''}</div>` +
+      (eski ? `<div class="hevy-st off hevy-ipucu">En yeni antrenman 3+ gün önce. Hevy'de antrenmanı <b>Bitir</b> ve <b>Kaydet</b> ile kapattın mı? Kapatılmayan antrenman Hevy'den dışarı çıkmaz. Aynı hesaptaysa yenile düğmesine bas.</div>` : '');
 }
 
 // 📈 Gelişim paneli — Diyet sekmesinin altında
