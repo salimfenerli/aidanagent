@@ -1,3 +1,8 @@
+# 🍽️ 15 Ara 2026 — v7-227 Plan satırları saate göre sıralı
+- Salim: "atıştırmanın bazı öğünleri öğle-akşam arasında, tam sıralamasına göre olsun". Plan listesi ve plan düzenleyici kutuya göre gruplanıyordu; 16:45 barı hep akşamdan sonra çıkıyordu.
+- `core.js` `planGruplari`: `HH:MM · ` önekli kalemler saate göre dizilir, kutu değişince yeni başlık açılır (Kahvaltı → Öğle → Atıştırma → Akşam → Atıştırma). Önek yoksa kutunun varsayılan saati kullanılır, eski sıra aynen korunur. Yediklerim günlüğü (`renderDiary`) bilerek kutu bazlı kaldı: her kutunun "ekle" düğmesi var.
+- Test 75.
+
 # 🧹 8 Kas 2026 — v7-226 Odak sekmesi kaldırıldı + alt gezinmede beyaz kutu
 - Salim: "odak kısmını kaldıralım, kullanmıyorum" + "alttaki sekmelere tıklayınca bembeyaz oluyor".
 - Beyaz kutu: genel `button:hover { background: accent-hover }` iOS'ta dokunuştan sonra yapışık kalıyor, `.dt-bnav-btn`'in `background:none`'ını (daha düşük özgüllük) eziyordu. Dolu hover artık yalnız `@media (hover: hover)`.

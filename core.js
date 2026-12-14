@@ -1177,6 +1177,21 @@ let _planEditDay = 'all';
 function selectPlanEditDay(k) { _planEditDay = k; renderPlanEditor(); }
 function switchPlan(id) { ensureDiet(); data.diet.activePlanId = id; _planEditDay = 'all'; save(); renderDiet(); }
 function togglePlanWeekly(on) { const p = activePlan(); if (!p) return; p.weekly = !!on; if (!on) _planEditDay = 'all'; save(); renderDiet(); }
+// Plan satirlari SAAT onekine (HH:MM ·) gore siralanir; kutu degisince yeni grup
+// acilir. Onek yoksa kutunun varsayilan saati kullanilir (eski sira korunur).
+function planGruplari(items) {
+  const SV = { kahvalti: 420, ogle: 780, aksam: 1140, atistirma: 1320 };
+  const dk = (x) => { const k = /^\s*(\d{1,2}):(\d{2})/.exec(x.name || ''); return k ? +k[1] * 60 + +k[2] : SV[x.slot]; };
+  const g = [];
+  items.filter(x => MEAL_SLOTS[x.slot]).map((x, i) => [dk(x), i, x])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .forEach(([, , x]) => {
+      const son = g[g.length - 1];
+      if (son && son.slot === x.slot) son.items.push(x); else g.push({ slot: x.slot, items: [x] });
+    });
+  return g;
+}
+
 function renderPlanEditor() {
   const host = document.getElementById('planEditor'); if (!host) return;
   ensureDiet();
@@ -1194,10 +1209,9 @@ function renderPlanEditor() {
     } else { _planEditDay = 'all'; }
     const bucket = p.meals[_planEditDay] || [];
     let bl = '';
-    Object.keys(MEAL_SLOTS).forEach(slot => {
-      const items = bucket.filter(x => x.slot === slot); if (!items.length) return;
-      bl += `<div class="meal-group"><div class="meal-group-head">${MEAL_SLOTS[slot]}</div>`;
-      items.forEach(it => {
+    planGruplari(bucket).forEach(g => {
+      bl += `<div class="meal-group"><div class="meal-group-head">${MEAL_SLOTS[g.slot]}</div>`;
+      g.items.forEach(it => {
         const mt = (it.protein != null || it.carb != null || it.fat != null) ? ` · P${it.protein || 0} K${it.carb || 0} Y${it.fat || 0}` : '';
         bl += `<div class="plan-item"><span class="plan-name">${escapeHtml(it.name)}</span><span class="meal-kcal-tag">${it.kcal != null ? it.kcal + ' kcal' : ''}${mt}</span><button class="meal-del" onclick="removePlanMeal(${it.id})" title="Sil" aria-label="Sil">✕</button></div>`;
       });
@@ -1226,11 +1240,9 @@ function renderDietPlan() {
   const totalK = planned.reduce((s, x) => s + (Number(x.kcal) || 0), 0);
   if (meta) meta.textContent = `${p.name} · ${eatenN}/${planned.length} yendi${totalK ? ` · ${totalK} kcal` : ''}`;
   let html = '';
-  Object.keys(MEAL_SLOTS).forEach(slot => {
-    const items = planned.filter(x => x.slot === slot);
-    if (!items.length) return;
-    html += `<div class="meal-group"><div class="meal-group-head">${MEAL_SLOTS[slot]}</div>`;
-    items.forEach(it => {
+  planGruplari(planned).forEach(g => {
+    html += `<div class="meal-group"><div class="meal-group-head">${MEAL_SLOTS[g.slot]}</div>`;
+    g.items.forEach(it => {
       const eaten = eatenIds.has(it.id);
       const mt = (it.protein != null || it.carb != null || it.fat != null) ? ` · P${it.protein || 0} K${it.carb || 0} Y${it.fat || 0}` : '';
       html += `<div class="plan-item${eaten ? ' eaten' : ''}">` +
