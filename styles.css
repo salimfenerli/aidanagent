@@ -4571,3 +4571,20 @@ body { padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
 .plan-item .plan-name { min-width: 0; flex: 1 1 140px; overflow-wrap: anywhere; }
 .plan-item .meal-kcal-tag { flex: 0 1 auto; max-width: 100%; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .dt-row-sub { overflow-wrap: anywhere; }
+
+/* 15 Ara: antrenman tablosu telefonda yana tasiyordu (min-width 470px + patlayici satir dolgusu).
+   Dar ekranda: hareket adi tam satir, altinda 5 sutun (set·tempo·dinlenme·RPE·yuk). Yan kaydirma yok. */
+@media (max-width: 560px) {
+  .pd-list { overflow-x: visible; }
+  .pd-ex {
+    box-sizing: border-box; min-width: 0; max-width: 100%;
+    grid-template-columns: 1.25fr 1fr 0.9fr 0.6fr 0.85fr; gap: 2px 8px;
+  }
+  .pd-ex .pe-name { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .pd-ex-head .pe-name { display: none; }
+  .pd-ex .pe-rest, .pd-ex .pe-tempo, .pd-ex .pe-sets { overflow-wrap: anywhere; }
+  .pd-ex { padding-top: 4px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--border, #2a2c35) 60%, transparent); }
+  .pd-ex-head { padding-top: 0; }
+  .pd-ex-pow { padding-top: 8px; }
+}
+.pd-note { overflow-wrap: anywhere; }

@@ -1,3 +1,7 @@
+# 📱 15 Ara 2026 — v7-232 Antrenman tablosu telefonda taşmıyor
+- Salim'in ekran kaydı: Diyet → Antrenman programı'nda tablo `min-width:470px` yüzünden yana taşıyor, "Dinlenme" kolonu kesiliyor, patlayıcı satırlar kartın dışına çıkıyordu. ≤560px'te hareket adı tam satır, altında 5 sütun (set·tempo·dinlenme·RPE·yük); yan kaydırma yok.
+- ⚠️ DB'yi elle düzenlerken PWA açıksa cihaz blob'u geri yazar (aktif plan + hedefler ezildi). DB düzenlemesi yapıp cihazın senkronuna bak.
+
 # 🕐 15 Ara 2026 — v7-231 Günlük de saat sırasında + plan satırı taşması
 - Salim: "atıştırma hâlâ en altta". Plan ekranı v7-227'de düzelmişti; **günlük (yediklerim)** hâlâ kutu sırasıydı. `renderDiary` artık `planGruplari` ile saat sırasında; boş bölümler varsayılan saatine girer (Test 75).
 - `.plan-item` dar ekranda sarar (`min-width:0`, `overflow-wrap`), uzun besin adı + makro etiketi taşmaz.

@@ -1,4 +1,4 @@
-const CACHE = 'aidan-v7-231';
+const CACHE = 'aidan-v7-232';
 const ASSETS = [
   '/',
   '/supabase.js',
