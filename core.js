@@ -1185,9 +1185,9 @@ function planGruplari(items) {
   const g = [];
   items.filter(x => MEAL_SLOTS[x.slot]).map((x, i) => [dk(x), i, x])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1])
-    .forEach(([, , x]) => {
+    .forEach(([t, , x]) => {
       const son = g[g.length - 1];
-      if (son && son.slot === x.slot) son.items.push(x); else g.push({ slot: x.slot, items: [x] });
+      if (son && son.slot === x.slot) son.items.push(x); else g.push({ slot: x.slot, items: [x], t });
     });
   return g;
 }
@@ -1493,8 +1493,11 @@ function renderDiary() {
   const k = dietKey();
   const bas = (k === today()) ? 'bugün' : k;
   let html = `<h2 class="dt-day-title">${escapeHtml(bas)}</h2>` + renderDietSummaryCard(day);
-  Object.keys(MEAL_SLOTS).forEach(slot => {
-    const items = day.meals.filter(m => m.slot === slot);
+  // 15 Ara: günlük de SAAT sırasında (başlıklar yerinde; boş bölümler varsayılan saatine girer)
+  const gr = planGruplari(day.meals), SV = { kahvalti: 420, ogle: 780, aksam: 1140, atistirma: 1320 };
+  Object.keys(MEAL_SLOTS).forEach(sl => { if (!gr.some(g => g.slot === sl)) gr.push({ slot: sl, items: [], t: SV[sl] }); });
+  gr.map((g, i) => [g.t, i, g]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, , g]) => {
+    const slot = g.slot, items = g.items;
     const sub = items.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
     const ui = DIARY_SLOT_UI[slot] || { ad: MEAL_SLOTS[slot], ikon: '' };
     html += '<section class="dt-sec">' +

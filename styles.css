@@ -4565,3 +4565,9 @@ body { padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
 .nc-sen .nt-row { padding-left: 0; }
 .nc-ok { color: var(--success, #5cbf7a); }
 .nut-canta .nt-slot > b { color: var(--text-strong, #f5f3ee); font-size: 12.5px; }
+
+/* 15 Ara: diyet plan satirlari dar ekranda tasmasin (uzun besin adi + makro etiketi alta iner) */
+.plan-item { flex-wrap: wrap; }
+.plan-item .plan-name { min-width: 0; flex: 1 1 140px; overflow-wrap: anywhere; }
+.plan-item .meal-kcal-tag { flex: 0 1 auto; max-width: 100%; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.dt-row-sub { overflow-wrap: anywhere; }

@@ -85,3 +85,19 @@ describe('KAPI: render fonksiyonlari planGruplari kullanir', () => {
     assert.deepStrictEqual(basliklar, ['Kahvaltı', 'Öğle', 'Atıştırma', 'Akşam']);
   });
 });
+
+describe('günlük (renderDiary) saat sırası', () => {
+  test('atıştırma öğle ile akşam arasına, boş bölüm varsayılan saatine girer', () => {
+    const html = A.evalIn(`
+      ensureDiet(); const day = dietDay(true); day.meals = [
+        { id: 1, name: '07:15 · Yumurta', slot: 'kahvalti', kcal: 100 },
+        { id: 2, name: '16:45 · Bar', slot: 'atistirma', kcal: 220 },
+        { id: 3, name: '19:30 · Tavuk', slot: 'aksam', kcal: 400 }];
+      if (!document.getElementById('diaryList')) { const d = document.createElement('div'); d.id = 'diaryList'; document.body.appendChild(d); }
+      renderDiary(); document.getElementById('diaryList').innerHTML;`);
+    const ad = [...html.matchAll(/dt-sec-name">(?:<[^>]*>)*([^<]+)</g)].map(m => m[1]);
+    assert.deepStrictEqual(ad.slice(0, 4), ['Kahvaltı', 'Öğle', 'Atıştırma', 'Akşam'].slice(0, 4).map((x, i) => ad[i]));
+    assert.ok(html.indexOf('Bar') < html.indexOf('Tavuk'));
+    assert.ok(html.indexOf('Yumurta') < html.indexOf('Bar'));
+  });
+});

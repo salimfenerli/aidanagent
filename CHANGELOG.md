@@ -1,3 +1,7 @@
+# 🕐 15 Ara 2026 — v7-231 Günlük de saat sırasında + plan satırı taşması
+- Salim: "atıştırma hâlâ en altta". Plan ekranı v7-227'de düzelmişti; **günlük (yediklerim)** hâlâ kutu sırasıydı. `renderDiary` artık `planGruplari` ile saat sırasında; boş bölümler varsayılan saatine girer (Test 75).
+- `.plan-item` dar ekranda sarar (`min-width:0`, `overflow-wrap`), uzun besin adı + makro etiketi taşmaz.
+
 # 🔗 15 Ara 2026 — v7-230 Hevy kartında "en yeni antrenman" + Bitir/Kaydet ipucu
 - Salim: "Hevy'e antrenman giriyorum ama uygulamaya düşmüyor". Teşhis: senkron çalışıyordu (21:00 cron, `lastError` boş), Aidan'daki en yeni kayıt 4 Ara. Hevy API'si yalnız **Bitir + Kaydet** ile kapatılmış antrenmanı verir; açık kalan antrenman dışarı çıkmaz.
 - Ayarlar → Hevy kartı artık "en yeni antrenman <tarih>" gösterir; 3+ gün eskiyse Bitir/Kaydet/hesap ipucu çıkar (`ui.js` `renderHevyStatus`, `.hevy-ipucu`). Worker'a dokunulmadı. Test 76.
