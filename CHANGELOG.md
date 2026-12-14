@@ -1,3 +1,7 @@
+# 🥣 15 Ara 2026 — v7-228 Besin veritabanına skyr, çikolatalı süt, pirinç unu
+- Salim her sabah skyr yiyor ama tabloda yoktu (aramada boş dönüyordu). Eklendi: **Skyr (sade)** (kutu 150 g, 90 kcal, 16 g protein), **Çikolatalı süt** (kutu 200 ml, 150 kcal — marka tahmini), **Pirinç unu** (kaşık 10 g, 37 kcal; gece muhallebisi için). Krem peynire `philadelphia` takma adı.
+- Denetim: 501 besinde Atwater sapması yalnız alkollü 3 içecekte (bira/şarap/rakı — alkol 7 kcal/g, beklenen). Test 22 sayacı 498 → 501.
+
 # 🍽️ 15 Ara 2026 — v7-227 Plan satırları saate göre sıralı
 - Salim: "atıştırmanın bazı öğünleri öğle-akşam arasında, tam sıralamasına göre olsun". Plan listesi ve plan düzenleyici kutuya göre gruplanıyordu; 16:45 barı hep akşamdan sonra çıkıyordu.
 - `core.js` `planGruplari`: `HH:MM · ` önekli kalemler saate göre dizilir, kutu değişince yeni başlık açılır (Kahvaltı → Öğle → Atıştırma → Akşam → Atıştırma). Önek yoksa kutunun varsayılan saati kullanılır, eski sıra aynen korunur. Yediklerim günlüğü (`renderDiary`) bilerek kutu bazlı kaldı: her kutunun "ekle" düğmesi var.

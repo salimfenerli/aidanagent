@@ -28,7 +28,7 @@ const TURK_FOODS = [
   { n: 'Kaşar peyniri', u: 'dilim', g: 30, k: 107, p: 7.5, c: 0.6, f: 8.3, a: ['kaşar', 'cheddar'] },
   { n: 'Lor peyniri', u: 'kaşık', g: 25, k: 25, p: 3.3, c: 0.9, f: 1 },
   { n: 'Labne', u: 'kaşık', g: 15, k: 37, p: 0.8, c: 0.6, f: 3.5 },
-  { n: 'Krem peynir', u: 'kaşık', g: 15, k: 51, p: 0.9, c: 0.8, f: 5.1 },
+  { n: 'Krem peynir', u: 'kaşık', g: 15, k: 51, p: 0.9, c: 0.8, f: 5.1, a: ['philadelphia', 'sürülebilir peynir'] },
   { n: 'Yoğurt', u: 'kase', g: 200, k: 122, p: 7, c: 9.4, f: 6.6 },
   { n: 'Süzme yoğurt', u: 'kase', g: 150, k: 146, p: 13.5, c: 6, f: 7.5, a: ['greek yogurt', 'labneli yoğurt'] },
   { n: 'Süt', u: 'bardak', g: 200, k: 122, p: 6.4, c: 9.6, f: 6.6 },
@@ -36,6 +36,8 @@ const TURK_FOODS = [
   { n: 'Tereyağı', u: 'kaşık', g: 10, k: 72, p: 0.1, c: 0, f: 8.1 },
   { n: 'Zeytinyağı', u: 'kaşık', g: 13.5, k: 119, p: 0, c: 0, f: 13.5 },
   { n: 'Ayçiçek yağı', u: 'kaşık', g: 13.5, k: 119, p: 0.0, c: 0.0, f: 13.5, a: ['sıvı yağ', 'ayçiçeği yağı', 'bitkisel yağ'] },
+  // 15 Ara 2026 — gece muhallebisi icin (40 g = 4 yemek kasigi). USDA rice flour 366 kcal/100 g.
+  { n: 'Pirinç unu', u: 'kaşık', g: 10, k: 37, p: 0.6, c: 8, f: 0.1, a: ['rice flour', 'pirinc unu'] },
   { n: 'Bal', u: 'kaşık', g: 21, k: 64, p: 0.1, c: 17.3, f: 0 },
   { n: 'Reçel', u: 'kaşık', g: 20, k: 50, p: 0.1, c: 13, f: 0 },
   { n: 'Pekmez', u: 'kaşık', g: 20, k: 59, p: 0.2, c: 14.8, f: 0 },
@@ -206,6 +208,12 @@ const TURK_FOODS = [
   { n: 'Dil peyniri', u: 'dilim', g: 25, k: 75, p: 5.8, c: 0.4, f: 5.5 },
   { n: 'Çökelek', u: 'porsiyon', g: 60, k: 66, p: 9.6, c: 1.8, f: 2.1 },
   { n: 'Kefir', u: 'bardak', g: 200, k: 110, p: 6.6, c: 9, f: 5 },
+  // 15 Ara 2026 — Salim her sabah skyr yiyor ama tabloda YOKTU (aramada bos donuyordu).
+  // Sade skyr ~60 kcal/100 g, 11 g protein; Turkiye'de tek kullanimlik kutu 150 g civari
+  // (marka degisir — etiketteki gramla duzenle).
+  { n: 'Skyr (sade)', u: 'kutu', g: 150, k: 90, p: 16, c: 5.5, f: 0.3, a: ['skyr', 'sek skyr', 'sade skyr', 'islandiya yoğurdu'] },
+  // Cikolatali sut markaya gore 65-80 kcal/100 ml; 200 ml kutu icin orta deger (tahmin).
+  { n: 'Çikolatalı süt', u: 'kutu', g: 200, k: 150, p: 6.4, c: 21, f: 4.4, a: ['kakaolu süt', 'çikolatalı süt', 'cikolatali sut'] },
   { n: 'Bazlama', u: 'dilim', g: 60, k: 161, p: 4.8, c: 31.2, f: 1.8 },
   { n: 'Krep', u: 'adet', g: 60, k: 132, p: 3.6, c: 16.8, f: 5.1 },
   { n: 'Pankek', u: 'adet', g: 50, k: 114, p: 3.2, c: 14.2, f: 4.9 },
