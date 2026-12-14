@@ -213,6 +213,10 @@ const PROGRAM_EXERCISES = [
   { id: 'pushup',    tr: 'Şınav',                    en: 'Push Up',                    muscle: 'chest', pattern: 'push_h', compound: true,  places: ['gym', 'home', 'bw'] },
   { id: 'fly',       tr: 'Dambıl Fly',               en: 'Chest Fly (Dumbbell)',       muscle: 'chest', pattern: 'iso',    compound: false, places: ['gym', 'home'] },
   { id: 'cablefly',  tr: 'Kablo Fly',                en: 'Cable Fly Crossovers',       muscle: 'chest', pattern: 'iso',    compound: false, places: ['gym'] },
+  // 15 Ara 2026 — Salim'in Hevy gecmisinde EN COK yapilan 3 hareket (Chest Fly Makine 12x,
+  // Lateral Raise Kablo 9x, Rear Delt Makine 3x) kutuphanede yoktu: program onlara hic
+  // gecmis agirlik yazamiyor, dambil karsiliklarini one suruyordu. tid = Hevy sablonu.
+  { id: 'mfly',      tr: 'Göğüs Fly (Makine)',       en: 'Chest Fly (Machine)',        muscle: 'chest', pattern: 'iso',    compound: false, places: ['gym'] },
   // ⚠️ 22 Eyl 2026 — MAKINE KARSILIKLARI. Kutuphanede yalniz serbest agirlik
   // vardi; salonda makineyle calisan kullanicinin Hevy gecmisi hicbir harekete
   // eslesmiyordu (gercek veride 21 hareketin 21'i "gecmis yok"). Kademe 2:
@@ -236,7 +240,9 @@ const PROGRAM_EXERCISES = [
   { id: 'mshoulder', tr: 'Omuz Press (Makine)',      en: 'Shoulder Press (Machine Plates)', muscle: 'shoulders', pattern: 'push_v', compound: true, places: ['gym'] },
   { id: 'pikepush',  tr: 'Pike Şınav',               en: 'Pike Pushup',                muscle: 'shoulders', pattern: 'push_v', compound: true,  places: ['home', 'bw'] },
   { id: 'lateral',   tr: 'Yan Kaldırış',             en: 'Lateral Raise (Dumbbell)',   muscle: 'shoulders', pattern: 'iso',    compound: false, places: ['gym', 'home'] },
+  { id: 'cablelat',  tr: 'Yan Kaldırış (Kablo)',     en: 'Lateral Raise (Cable)',      muscle: 'shoulders', pattern: 'iso',    compound: false, places: ['gym'] },
   { id: 'reardelt',  tr: 'Arka Omuz (Reverse Fly)',  en: 'Rear Delt Reverse Fly (Dumbbell)', muscle: 'shoulders', pattern: 'iso', compound: false, places: ['gym', 'home'] },
+  { id: 'mreardelt', tr: 'Arka Omuz (Makine)',       en: 'Rear Delt Reverse Fly (Machine)', muscle: 'shoulders', pattern: 'iso', compound: false, places: ['gym'] },
 
   // --- On bacak ---
   { id: 'squat',     tr: 'Squat (Barbell)',          en: 'Squat (Barbell)',            muscle: 'quads', pattern: 'squat', compound: true,  places: ['gym'] },
@@ -335,6 +341,9 @@ const PROGRAM_FAMILY = {
   mshoulder: 'ohp',                                     // makine omuz press = ayni kalip
   calfraise: 'calf', calfpress: 'calf',                 // ayni baldir isi
   incline: 'incline', mchest: 'incline',                // egimli press, dambil vs makine
+  fly: 'fly', mfly: 'fly',                              // ayni fly, dambil vs makine
+  lateral: 'lateral', cablelat: 'lateral',              // ayni yan kaldirma, dambil vs kablo
+  reardelt: 'reardelt', mreardelt: 'reardelt',          // ayni arka omuz, dambil vs makine
 };
 function programFamily(e) { return PROGRAM_FAMILY[e.id] || e.id; }
 // ⚠️ HAREKET KALITESI / TRANSFER PUANI (18 Agu 2026) — `pri`.
@@ -354,7 +363,8 @@ function programFamily(e) { return PROGRAM_FAMILY[e.id] || e.id; }
 const PROGRAM_PRI3 = new Set(['squat', 'dip', 'ohp', 'rdl', 'bbrow', 'pullup',
   'chinup', 'dip', 'hangclean', 'pushpress']);
 const PROGRAM_MAKINE = new Set(['legpress', 'latpull', 'seatedrow', 'legext',
-  'legcurl', 'cablefly', 'pushdown', 'neckharn', 'mchest', 'isorow', 'mshoulder', 'calfpress']);
+  'legcurl', 'cablefly', 'pushdown', 'neckharn', 'mchest', 'isorow', 'mshoulder', 'calfpress',
+  'mfly', 'cablelat', 'mreardelt']);
 
 // ⚠️ TEKRAR TABANI (18 Agu 2026) — kademe araligi her harekete uymaz.
 // Atletik hedefte kademe 1 araligi 3-5 ve motor bunu HIP THRUST'a da
@@ -501,6 +511,7 @@ const PROGRAM_HEVY_TID = {
   latpull: '6A6C31A5', seatedrow: '0393F233', incline: '07B38369', pushdown: '93A552C6',
   curl: '37FCC2BB', hammer: '7E3BC8B6', lateral: '422B08F1', gobsquat: '3D0C7C75',
   mchest: 'FBF92739', isorow: 'AA1EB7D8', mshoulder: '059E835D', calfpress: '91237BDD',
+  mfly: '78683336', cablelat: 'BE289E45', mreardelt: 'D8281C62',
 };
 /** Ad icindeki alet: Ingilizce ve Turkce Hevy yazimlari ayni sinifa iner. */
 function programAlet(ad) {

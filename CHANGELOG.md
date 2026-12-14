@@ -1,3 +1,7 @@
+# 🏋️ 15 Ara 2026 — v7-229 Egzersiz kütüphanesine Salim'in en çok yaptığı 3 hareket
+- Hevy geçmişi denetimi: en çok yapılan hareketler (**Chest Fly Makine 12x**, **Lateral Raise Kablo 9x**, Rear Delt Makine 3x) kütüphanede yoktu; program onlara geçmiş ağırlık yazamıyor, dambıl karşılıklarını öne sürüyordu.
+- Eklendi: `mfly` (Hevy tid 78683336), `cablelat` (BE289E45), `mreardelt` (D8281C62). `PROGRAM_MAKINE`'ye girdiler (pri 1), `PROGRAM_FAMILY`'de dambıl karşılıklarıyla aynı ailede (ceza çeşitlilik sanılmasın). Mevcut programlar yeniden kurulana kadar değişmez.
+
 # 🥣 15 Ara 2026 — v7-228 Besin veritabanına skyr, çikolatalı süt, pirinç unu
 - Salim her sabah skyr yiyor ama tabloda yoktu (aramada boş dönüyordu). Eklendi: **Skyr (sade)** (kutu 150 g, 90 kcal, 16 g protein), **Çikolatalı süt** (kutu 200 ml, 150 kcal — marka tahmini), **Pirinç unu** (kaşık 10 g, 37 kcal; gece muhallebisi için). Krem peynire `philadelphia` takma adı.
 - Denetim: 501 besinde Atwater sapması yalnız alkollü 3 içecekte (bira/şarap/rakı — alkol 7 kcal/g, beklenen). Test 22 sayacı 498 → 501.
